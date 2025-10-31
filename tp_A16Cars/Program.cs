@@ -1,3 +1,5 @@
+using Microsoft.EntityFrameworkCore;
+using tp_A16Cars.Data;
 using tp_A16Cars.Repository;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -6,6 +8,11 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddScoped<CarRepository>();
+builder.Services.AddDbContext<CarDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("defaultConnection")));
+
+builder.Services.AddScoped<CarRepositoryEF>();
+
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
