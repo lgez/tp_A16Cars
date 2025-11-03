@@ -6,7 +6,7 @@ using tp_A16Cars.Repository;
 
 namespace tp_A16Cars.Controllers
 {
-    [Route("api/ado/car[controller]")]
+    [Route("api/ado/car")]
     [ApiController]
     public class CarController : ControllerBase
     {
@@ -17,7 +17,7 @@ namespace tp_A16Cars.Controllers
             _repository = repository;
         }
 
-        //  GET: api/car
+        
         [HttpGet]
         public ActionResult<IEnumerable<Car>> GetAllCars()
         {
@@ -32,7 +32,7 @@ namespace tp_A16Cars.Controllers
             }
         }
 
-        //  GET: api/car/5
+       
         [HttpGet("{id}")]
         public ActionResult<Car> GetCarById(int id)
         {
@@ -49,7 +49,7 @@ namespace tp_A16Cars.Controllers
             }
         }
 
-        //  GET: api/car/color/Red
+       
         [HttpGet("color/{color}")]
         public ActionResult<IEnumerable<Car>> GetCarsByColor(string color)
         {
@@ -66,7 +66,7 @@ namespace tp_A16Cars.Controllers
             }
         }
 
-        //  GET: api/car/price/25000
+       
         [HttpGet("price/{maxPrice:decimal}")]
         public ActionResult<IEnumerable<Car>> GetCarsByPriceLessThan(decimal maxPrice)
         {
@@ -83,7 +83,7 @@ namespace tp_A16Cars.Controllers
             }
         }
 
-        //  POST: api/car
+
         [HttpPost]
         public ActionResult AddCar([FromBody] Car car)
         {
@@ -101,7 +101,7 @@ namespace tp_A16Cars.Controllers
             }
         }
 
-        //  PUT: api/car/5
+       
         [HttpPut("{id}")]
         public ActionResult UpdateCar(int id, [FromBody] Car car)
         {
@@ -123,7 +123,7 @@ namespace tp_A16Cars.Controllers
             }
         }
 
-        // DELETE: api/car/5
+       
         [HttpDelete("{id}")]
         public ActionResult DeleteCar(int id)
         {
